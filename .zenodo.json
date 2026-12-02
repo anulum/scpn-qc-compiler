@@ -1,0 +1,12 @@
+{
+  "title": "SCPN-QC-COMPILER",
+  "description": "Circuit compilation, interchange, target mapping and validation of program and measurement semantics across representations.",
+  "creators": [
+    {
+      "name": "Šotek, Miroslav",
+      "orcid": "0009-0009-3560-0851"
+    }
+  ],
+  "license": "AGPL-3.0-or-later",
+  "upload_type": "software"
+}
