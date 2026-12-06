@@ -1,12 +1,19 @@
 {
-  "title": "SCPN-QC-COMPILER",
-  "description": "Circuit compilation, interchange, target mapping and validation of program and measurement semantics across representations.",
   "creators": [
     {
+      "affiliation": "ANULUM",
       "name": "Šotek, Miroslav",
       "orcid": "0009-0009-3560-0851"
     }
   ],
+  "description": "Architecture-only repository validation tooling and design for quantum circuit compilation, interchange formats, target mapping and semantic checks of compiled programs. No compiler or record schema is released.",
+  "keywords": [
+    "quantum compilation",
+    "circuit mapping",
+    "interchange format",
+    "equivalence checking"
+  ],
   "license": "AGPL-3.0-or-later",
+  "title": "SCPN QC Compiler",
   "upload_type": "software"
 }

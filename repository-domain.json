@@ -1,0 +1,30 @@
+{
+  "capabilities": [],
+  "claims": [],
+  "domain_runtime_dependencies": [],
+  "evidence_maturity": "architecture_only",
+  "lifecycle": "public_repository",
+  "owner_group": "SCPN-QUANTUM-COMPUTING-SYSTEMS",
+  "planned_owned_schema_ids": [
+    "scpn_qc_compiler.program_interchange.v1",
+    "scpn_qc_compiler.target_description.v1",
+    "scpn_qc_compiler.compiled_program.v1",
+    "scpn_qc_compiler.measurement_mapping.v1",
+    "scpn_qc_compiler.equivalence_check.v1"
+  ],
+  "public_remote": "https://github.com/anulum/scpn-qc-compiler",
+  "qualified_owned_schema_ids": [],
+  "repository_name": "SCPN-QC-COMPILER",
+  "tooling_python": {
+    "actual_version": "3.13.16",
+    "design_baseline": "3.13",
+    "development_lock_sha256": "5db58864241c12e6f631bf7902fd60c595cc43844cacbd0faffb30a4712b4a5f",
+    "supported_range": ">=3.13.16,<3.14"
+  },
+  "validation_profile": {
+    "id": "gotm.enterprise-repository-tier0.local-scaffold",
+    "profile_sha256": "f453a70eae008c41f8d26a1f495ec3636f64739bcedb9caac0bdf8774300905c",
+    "revision": "2026-10-04",
+    "standard_sha256": "8421674a61444474447fad2f4d2bfc54dc5a1ea12ae988785e57dbcab385938c"
+  }
+}

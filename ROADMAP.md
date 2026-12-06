@@ -5,12 +5,35 @@ Commercial license available
 © Code 2020–2026 Miroslav Šotek. All rights reserved.
 ORCID: 0009-0009-3560-0851
 Contact: www.anulum.li | protoscience@anulum.li
-SCPN-QC-COMPILER — repository construction preview
+SCPN-QC-COMPILER — repository foundation
 -->
-# Construction sequence
 
-Bind a program digest to a native circuit, timing constraints, qubit map and a supplier profile, then submit the file to an offline HAL consumer.
+# Roadmap
 
-Compare outcomes for a non-symmetric input under permutation. Preserve classical bits, measurement semantics and global-phase equivalence where appropriate; reject a wrong target.
+## Current foundation
 
-Install the candidate outside the source tree, verify a real consumer and exercise withdrawal before proposing an independent release.
+**Being qualified:**
+- repository identity and legal texts;
+- architecture and governance;
+- native documentation;
+- dedicated validation tools.
+
+**Domain capabilities and claims:** empty.
+
+## Capability milestones
+
+1. **Interchange read and write** with version checks.
+2. **Target mapping and code generation** with measurement-mapping checks.
+3. **Equivalence checks** and the register of external compilers.
+
+**Enrolled with every implementation change:**
+- strict native typing and linting;
+- native documentation;
+- meaningful statement and branch coverage;
+- affected boundary tests and benchmarks.
+
+**Requires its own evidence and explicit approval:**
+- moving any source from SCPN Quantum Control;
+- public activation and release.
+
+No availability date is promised. No performance or productivity gain is promised either.

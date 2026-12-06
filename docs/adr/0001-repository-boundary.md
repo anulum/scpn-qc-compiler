@@ -5,14 +5,41 @@ Commercial license available
 © Code 2020–2026 Miroslav Šotek. All rights reserved.
 ORCID: 0009-0009-3560-0851
 Contact: www.anulum.li | protoscience@anulum.li
-SCPN-QC-COMPILER — repository construction preview
+SCPN-QC-COMPILER — repository foundation
 -->
-# Repository boundary
 
-Status: proposed construction profile.
+# Decision: keep compilation, interchange and semantic checks in SCPN QC Compiler
 
-Circuit compilation, interchange, target mapping and validation of program and measurement semantics across representations.
+## Context
 
-Bind a program digest to a native circuit, timing constraints, qubit map and a supplier profile, then submit the file to an offline HAL consumer.
+Compilation sits between every program and every device. Scattered across simulation and hardware code, its semantic checks are skipped or duplicated. One compiler package with explicit targets and equivalence checks makes the meaning of a compiled program a tested property.
 
-Acceptance requires this independent check: Compare outcomes for a non-symmetric input under permutation. Preserve classical bits, measurement semantics and global-phase equivalence where appropriate; reject a wrong target.
+## Decision
+
+**What SCPN QC Compiler owns:**
+- program interchange;
+- target description;
+- compiled program;
+- measurement mapping;
+- equivalence check.
+
+**What it imports:** only SCPN QC Core and SCPN QC Sim, for primitives and reference simulation.
+
+**Owned elsewhere:**
+
+| Responsibility | Owner |
+|---|---|
+| budgets and runtime primitives | SCPN QC Core |
+| reference simulation | SCPN QC Sim |
+| execution on quantum hardware | SCPN QC HAL |
+
+## Consequences
+
+**What can be qualified now:** repository governance and validation tooling, before domain code exists.
+
+**What it cannot qualify:** unimplemented schemas, checks or records.
+
+**Architectural consequences:**
+- Every compiled program records its target and settings.
+- Measurement mapping is checked, not assumed.
+- A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.

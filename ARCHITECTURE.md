@@ -5,14 +5,43 @@ Commercial license available
 © Code 2020–2026 Miroslav Šotek. All rights reserved.
 ORCID: 0009-0009-3560-0851
 Contact: www.anulum.li | protoscience@anulum.li
-SCPN-QC-COMPILER — repository construction preview
+SCPN-QC-COMPILER — repository foundation
 -->
+
 # Architecture
 
-Circuit compilation, interchange, target mapping and validation of program and measurement semantics across representations.
+## Current executable surface
 
-Source layout: `src/scpn_qc_compiler`. Planned direct package dependencies: SCPN-QC-CORE, SCPN-QC-SIM.
+The checkout contains:
+- repository validation tooling;
+- dedicated tests;
+- workflow definitions;
+- native documentation.
 
-Bind a program digest to a native circuit, timing constraints, qubit map and a supplier profile, then submit the file to an offline HAL consumer.
+No domain component of SCPN QC Compiler is implemented yet. The metadata keeps domain capabilities, claims and qualified record formats empty.
 
-See [boundary decision](docs/adr/0001-repository-boundary.md).
+## Intended data flow
+
+1. **Read.** A program is read from an interchange format with its version and source.
+2. **Map.** Logical qubits are mapped to the target's topology and native gates.
+3. **Generate.** The compiled program is written with its target and settings.
+4. **Check.** Source and compiled outcomes are compared on non-symmetric inputs, with the measurement mapping.
+
+## Ownership
+
+**This project owns** the planned SCPN QC Compiler records and their boundary rules.
+
+**Owned elsewhere:**
+
+| Responsibility | Owner |
+|---|---|
+| budgets and runtime primitives | SCPN QC Core |
+| reference simulation | SCPN QC Sim |
+| execution on quantum hardware | SCPN QC HAL |
+
+## Interpretation
+
+- **Meaning first.** A compiled program is correct only if it keeps the source's measurement semantics.
+- **Targets are explicit.** No program is compiled for an implied device.
+
+Read [the documentation architecture](docs/ARCHITECTURE.md) for the planned records, domain rules and schema identifiers.
