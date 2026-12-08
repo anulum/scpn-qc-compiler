@@ -17,6 +17,7 @@ Compilation sits between every program and every device. Scattered across simula
 ## Decision
 
 **What SCPN QC Compiler owns:**
+
 - program interchange;
 - target description;
 - compiled program;
@@ -40,6 +41,7 @@ Compilation sits between every program and every device. Scattered across simula
 **What it cannot qualify:** unimplemented schemas, checks or records.
 
 **Architectural consequences:**
+
 - Every compiled program records its target and settings.
 - Measurement mapping is checked, not assumed.
 - A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.

@@ -23,11 +23,13 @@ Foundation qualification is in progress.
 ## Future domain inputs
 
 **Supplied data, with no authority.** The following inputs are treated strictly as supplied data:
+
 - programs in interchange formats;
 - target descriptions;
 - output of external compilers.
 
 They grant no authority to:
+
 - compile for an unstated target;
 - change classical bit order;
 - accept an external compiler's output unchecked.
