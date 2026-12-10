@@ -22,6 +22,9 @@ from urllib.parse import unquote, urlsplit
 from documentation_html import HtmlDocument, inspect_html
 from documentation_policy import (
     API_MODULES,
+    ARCHIVE_DOI_BADGE,
+    ARCHIVE_DOI_LINK,
+    ARCHIVE_DOI_TEXT,
     FORBIDDEN_TEXT,
     PRIVATE_PARTS,
     RENDERED_ROOT_DOCUMENTS,
@@ -128,7 +131,7 @@ def _link_issues(
     reasons: list[DocumentationIssue] = []
     for index, value in enumerate(document.links):
         location = name + ":link[" + str(index) + "]"
-        if UNSUPPORTED_CLAIM.search(value):
+        if value not in {ARCHIVE_DOI_LINK, ARCHIVE_DOI_BADGE} and UNSUPPORTED_CLAIM.search(value):
             reasons.append(DocumentationIssue(location, "unsupported_publication_claim"))
         try:
             link = urlsplit(value)
@@ -281,7 +284,7 @@ def validate_documentation(root: Path) -> DocumentationReport:
             reasons.append(DocumentationIssue(name, "document_content_empty"))
         if FORBIDDEN_TEXT.search(doc.visible_text) or FORBIDDEN_TEXT.search(_without_header(text)):
             reasons.append(DocumentationIssue(name, "private_or_provenance_text_visible"))
-        if UNSUPPORTED_CLAIM.search(doc.visible_text):
+        if UNSUPPORTED_CLAIM.search(ARCHIVE_DOI_TEXT.sub("", doc.visible_text)):
             reasons.append(DocumentationIssue(name, "unsupported_publication_claim"))
         if name == "CHANGELOG.md":
             reasons.extend(_changelog_issues(root, text))
@@ -307,7 +310,7 @@ def validate_documentation(root: Path) -> DocumentationReport:
                 html[name] = inspect_html(text)
                 if FORBIDDEN_TEXT.search(html[name].visible_text):
                     reasons.append(DocumentationIssue(name, "private_or_provenance_text_visible"))
-                if UNSUPPORTED_CLAIM.search(html[name].visible_text):
+                if UNSUPPORTED_CLAIM.search(ARCHIVE_DOI_TEXT.sub("", html[name].visible_text)):
                     reasons.append(DocumentationIssue(name, "unsupported_publication_claim"))
     if not html:
         reasons.append(DocumentationIssue(".tool-cache/site", "rendered_html_unavailable", 3))

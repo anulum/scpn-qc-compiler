@@ -17,6 +17,7 @@
   "datePublished": "2026-12-08",
   "description": "Architecture-only repository validation tooling and design for quantum circuit compilation, interchange formats, target mapping and semantic checks of compiled programs. No compiler or record schema is released.",
   "developmentStatus": "https://www.repostatus.org/#concept",
+  "identifier": "https://doi.org/10.5281/zenodo.25049876",
   "issueTracker": "https://github.com/anulum/scpn-qc-compiler/issues",
   "keywords": [
     "quantum compilation",

@@ -356,6 +356,57 @@ def test_other_shields_images_stay_refused(candidate: Path, image: str) -> None:
 
 
 @pytest.mark.parametrize(
+    "citation",
+    [
+        "10.5281/zenodo.1",
+        "https://doi.org/10.1000/182",
+        "https://doi.org/10.5281/zenodo.250498760",
+        "10.5281/zenodo.250498761",
+    ],
+)
+def test_only_the_archive_concept_doi_may_be_cited(candidate: Path, citation: str) -> None:
+    """Refuse every DOI other than the concept DOI of the repository's own Zenodo archive."""
+    path = candidate / "README.md"
+    path.write_text(path.read_text() + "\n\nArchive: " + citation + "\n")
+    assert "unsupported_publication_claim" in _codes(candidate)[1]
+
+
+def test_archive_citation_allows_prose_punctuation(candidate: Path) -> None:
+    """Accept the whole registered identifier in source and rendered prose."""
+    readme = candidate / "README.md"
+    readme.write_text(readme.read_text() + "\n\nArchive (10.5281/zenodo.25049876).\n")
+    page = candidate / ".tool-cache/site/validation-tooling/index.html"
+    _write(page, page.read_text() + "<p>(10.5281/zenodo.25049876).</p>")
+    assert _codes(candidate) == (0, set())
+
+
+@pytest.mark.parametrize("suffix", ["alpha", "/revision", ".", "?view=1", "#section", "%61"])
+@pytest.mark.parametrize("rendered", [False, True])
+def test_archive_resolver_rejects_unregistered_destination(
+    candidate: Path, suffix: str, rendered: bool
+) -> None:
+    """Refuse a modified target even with the approved identity in visible text."""
+    target = "https://doi.org/10.5281/zenodo.25049876" + suffix
+    if rendered:
+        page = candidate / ".tool-cache/site/validation-tooling/index.html"
+        _write(page, page.read_text() + f'<p><a href="{target}">10.5281/zenodo.25049876</a></p>')
+    else:
+        readme = candidate / "README.md"
+        readme.write_text(readme.read_text() + f"\n\n[10.5281/zenodo.25049876]({target})\n")
+    assert "unsupported_publication_claim" in _codes(candidate)[1]
+
+
+@pytest.mark.parametrize(
+    "citation", ["10.5281/zenodo.25049876alpha", "10.5281/zenodo.25049876/revision"]
+)
+def test_archive_refuses_visible_unregistered_suffix(candidate: Path, citation: str) -> None:
+    """Assess the whole DOI token even without an associated link target."""
+    readme = candidate / "README.md"
+    readme.write_text(readme.read_text() + f"\n\nArchive {citation}.\n")
+    assert "unsupported_publication_claim" in _codes(candidate)[1]
+
+
+@pytest.mark.parametrize(
     ("change", "code"),
     [
         ("missing_unreleased", "release_not_selected"),
