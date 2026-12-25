@@ -16,9 +16,9 @@
   "qualified_owned_schema_ids": [],
   "repository_name": "SCPN-QC-COMPILER",
   "tooling_python": {
-    "actual_version": "3.13.16",
+    "actual_version": "3.13.18",
     "design_baseline": "3.13",
-    "development_lock_sha256": "c07478007b4b63f11de900f2b2041da8b1c69da39f00857db92c521281f2474a",
+    "development_lock_sha256": "4312ae08e3cb5756ba42bddb06b48a02f5f9ecf9e4368e056a77d2d63928ac4a",
     "supported_range": ">=3.13.16,<3.14"
   },
   "validation_profile": {
